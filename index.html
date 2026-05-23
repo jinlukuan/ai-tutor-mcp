@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ai-tutor-mcp - K-12 AI Tutor MCP Server</title>
+    <meta name="description" content="The first Chinese K-12 AI Tutor MCP Server. 3,579 questions, 2,943 knowledge points, 9 subjects × 12 grades.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f0f0f; color: #e0e0e0; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+        header { text-align: center; padding: 4rem 0 2rem; }
+        h1 { font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+        .subtitle { font-size: 1.1rem; color: #888; margin-bottom: 2rem; }
+        .badge { display: inline-block; background: #1a1a2e; color: #667eea; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem; border: 1px solid #333; margin: 0.3rem; }
+        .badges { margin: 1.5rem 0; }
+        .card { background: #1a1a2e; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; border: 1px solid #2a2a3e; }
+        h2 { font-size: 1.4rem; color: #667eea; margin-bottom: 1rem; }
+        .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; }
+        .tool-item { background: #12121f; padding: 1rem; border-radius: 8px; border: 1px solid #2a2a3e; }
+        .tool-name { color: #9f7aea; font-weight: 600; font-family: monospace; }
+        .tool-desc { font-size: 0.85rem; color: #999; margin-top: 0.3rem; }
+        .cmd { background: #12121f; padding: 1rem; border-radius: 6px; font-family: monospace; font-size: 0.9rem; border: 1px solid #333; overflow-x: auto; }
+        .btn { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 0.5rem; transition: transform 0.2s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid #667eea; color: #667eea; }
+        .btn-outline:hover { background: #667eea; color: white; }
+        footer { text-align: center; padding: 3rem 0; color: #555; font-size: 0.85rem; }
+        .stats { display: flex; justify-content: center; gap: 2rem; margin: 2rem 0; flex-wrap: wrap; }
+        .stat { text-align: center; }
+        .stat-num { font-size: 1.8rem; font-weight: 700; color: #667eea; }
+        .stat-label { font-size: 0.8rem; color: #888; }
+        .emoji-icon { font-size: 1.5rem; }
+        pre { background: #12121f; padding: 1rem; border-radius: 6px; font-family: monospace; font-size: 0.85rem; border: 1px solid #333; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="emoji-icon">🤖📚</div>
+            <h1>ai-tutor-mcp</h1>
+            <p class="subtitle">The first K-12 AI Tutor MCP Server — any AI agent can now be a teacher</p>
+            <div class="badges">
+                <span class="badge">🔥 MCP Server</span>
+                <span class="badge">📚 K-12 Education</span>
+                <span class="badge">🐍 Python</span>
+                <span class="badge">🆓 Open Source</span>
+                <span class="badge">🇨🇳 中文支持</span>
+            </div>
+            <div>
+                <a href="https://github.com/jinlukuan/ai-tutor-mcp" class="btn">⭐ GitHub</a>
+                <a href="#quickstart" class="btn btn-outline">🚀 Quick Start</a>
+            </div>
+        </header>
+
+        <div class="stats">
+            <div class="stat"><div class="stat-num">3,579</div><div class="stat-label">Curated Questions</div></div>
+            <div class="stat"><div class="stat-num">2,943</div><div class="stat-label">Knowledge Points</div></div>
+            <div class="stat"><div class="stat-num">9</div><div class="stat-label">Subjects</div></div>
+            <div class="stat"><div class="stat-num">12</div><div class="stat-label">Grades</div></div>
+            <div class="stat"><div class="stat-num">7</div><div class="stat-label">MCP Tools</div></div>
+        </div>
+
+        <div class="card">
+            <h2>🎯 What is this?</h2>
+            <p><strong>ai-tutor-mcp</strong> is a Model Context Protocol (MCP) server that gives any AI agent — Claude Desktop, Cursor, VS Code extensions, or any MCP client — the superpower to tutor students across all K-12 subjects.</p>
+            <p style="margin-top: 0.8rem;">It's the <strong>first Chinese K-12 education MCP server</strong> on the market, covering all 9 subjects (Chinese, Math, English, Physics, Chemistry, Biology, History, Geography, Politics) from Primary 1 through High School 3.</p>
+        </div>
+
+        <div class="card">
+            <h2>🛠️ 7 MCP Tools</h2>
+            <div class="tool-grid">
+                <div class="tool-item"><div class="tool-name">list_subjects</div><div class="tool-desc">List all 9 subjects</div></div>
+                <div class="tool-item"><div class="tool-name">list_grades</div><div class="tool-desc">List grade levels</div></div>
+                <div class="tool-item"><div class="tool-name">search_questions</div><div class="tool-desc">Search 3,579 questions</div></div>
+                <div class="tool-item"><div class="tool-name">get_answer</div><div class="tool-desc">Get answer + explanation</div></div>
+                <div class="tool-item"><div class="tool-name">get_knowledge</div><div class="tool-desc">Get 2,943 knowledge points</div></div>
+                <div class="tool-item"><div class="tool-name">ask_tutor</div><div class="tool-desc">AI tutor guidance</div></div>
+                <div class="tool-item"><div class="tool-name">grade_student_answer</div><div class="tool-desc">AI answer grading</div></div>
+            </div>
+        </div>
+
+        <div class="card" id="quickstart">
+            <h2>🚀 Quick Start</h2>
+            <pre>git clone https://github.com/jinlukuan/ai-tutor-mcp.git
+cd ai-tutor-mcp
+bash setup.sh</pre>
+            <p style="margin-top: 0.8rem;">Then add to your MCP client config:</p>
+            <pre>{
+  "mcpServers": {
+    "ai-tutor": {
+      "command": "python",
+      "args": ["path/to/server.py"]
+    }
+  }
+}</pre>
+        </div>
+
+        <div class="card">
+            <h2>📋 Example Usage</h2>
+            <p>Ask your AI agent to search for physics questions about Newton's Laws for Grade 8:</p>
+            <pre>"Use the ai-tutor MCP server to search for questions about Newton's Laws in Grade 8 Physics."</pre>
+            <p style="margin-top: 0.8rem;">Or have it tutor a student through a math problem:</p>
+            <pre>"Ask ai-tutor to explain quadratic equations to a Grade 9 student step by step."</pre>
+        </div>
+
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="https://github.com/jinlukuan/ai-tutor-mcp" class="btn">⭐ Star on GitHub</a>
+            <a href="https://github.com/jinlukuan/ai-tutor-mcp/issues" class="btn btn-outline">💬 Feedback</a>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ for students everywhere | MIT License</p>
+            <p style="margin-top: 0.5rem;">MCP · AI · Education · Open Source</p>
+        </footer>
+    </div>
+</body>
+</html>
